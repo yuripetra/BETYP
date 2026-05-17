@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BETYP</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- AVISO EDUCACIONAL -->
+  <div id="edu-banner">
+    <span>⚠️ SITE EDUCACIONAL — Apenas para fins de aprendizado. Sem dinheiro real.ㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤ🅾 I @yurl.petra1</span>
+    <button onclick="document.getElementById('edu-banner').remove()">✕</button>
+  </div>
+
+  <!-- PARTÍCULAS DE FUNDO -->
+  <canvas id="particles-canvas"></canvas>
+
+  <!-- LOGIN SCREEN -->
+  <div id="login-screen" class="screen active">
+    <div class="login-glow"></div>
+    <div class="login-box">
+      <div class="login-logo">
+        <span class="logo-n">B</span><span class="logo-eon">ET</span><span class="logo-bet">YP</span>
+        <div class="logo-sub">APENAS POR DIVERSÃO</div>
+      </div>
+      <form id="login-form" onsubmit="return handleLogin(event)">
+        <div class="input-group">
+          <label>Usuário</label>
+          <input type="text" id="inp-nome" placeholder="Seu nome" autocomplete="off" />
+          <span class="input-err" id="err-nome"></span>
+        </div>
+        <div class="input-group">
+          <label>CPF</label>
+          <input type="text" id="inp-cpf" placeholder="000.000.000-00" maxlength="14" autocomplete="off" oninput="maskCPF(this)" />
+          <span class="input-err" id="err-cpf"></span>
+        </div>
+        <div class="input-group">
+          <label>E-mail</label>
+          <input type="email" id="inp-email" placeholder="email@exemplo.com" autocomplete="off" />
+          <span class="input-err" id="err-email"></span>
+        </div>
+        <div class="input-group">
+          <label>Senha</label>
+          <div class="pass-wrap">
+            <input type="password" id="inp-senha" placeholder="Mínimo 6 caracteres" autocomplete="off" />
+            <button type="button" class="pass-toggle" onclick="togglePass()">👁</button>
+          </div>
+          <span class="input-err" id="err-senha"></span>
+        </div>
+        <button type="submit" class="btn-login">ENTRAR NA PLATAFORMA</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- MAIN APP -->
+  <div id="app-screen" class="screen">
+
+    <!-- TOP BAR -->
+    <header class="topbar">
+      <div class="topbar-logo">
+        <span class="logo-n">B</span><span class="logo-eon">ET</span><span class="logo-bet">YP</span>
+      </div>
+      <div class="topbar-center">
+        <div class="jackpot-bar">
+          <span class="jackpot-label">🏆 JACKPOT</span>
+          <span class="jackpot-val" id="jackpot-display">R$ 0,00</span>
+        </div>
+        <div class="online-bar">
+          <span class="online-dot"></span>
+          <span id="online-count">0</span> online
+        </div>
+      </div>
+      <div class="topbar-right">
+        <div class="balance-box">
+          <span class="balance-label">SALDO</span>
+          <span class="balance-val" id="balance-display">R$ 1.000,00</span>
+        </div>
+        <button class="btn-logout" onclick="logout()">SAIR</button>
+      </div>
+    </header>
+
+    <!-- LIVE FEED -->
+    <!-- <div class="live-feed" id="live-feed"></div> --
+
+    <!-- NAVIGATION -->
+    <nav class="game-nav">
+      <button class="nav-btn active" onclick="showSection('lobby')">🏠 Lobby</button>
+      <button class="nav-btn" onclick="showSection('crash')">🚀 Crash</button>
+      <button class="nav-btn" onclick="showSection('roleta')">🎡 Roleta</button>
+      <button class="nav-btn" onclick="showSection('mines')">💣 Mines</button>
+      <button class="nav-btn" onclick="showSection('coinflip')">🪙 Cara/Coroa</button>
+      <button class="nav-btn" onclick="showSection('dado')">🎲 Dado</button>
+      <button class="nav-btn" onclick="showSection('numero')">🔢 Número</button>
+      <button class="nav-btn" onclick="showSection('historico')">📋 Histórico</button>
+    </nav>
+
+    <!-- SECTIONS -->
+    <main class="main-content">
+
+      <!-- LOBBY -->
+      <section id="sec-lobby" class="game-section active">
+        <h2 class="section-title">Escolha seu Jogo</h2>
+        <div class="cards-grid">
+          <div class="game-card" onclick="showSection('crash')">
+            <div class="card-glow red"></div>
+            <div class="card-icon">🚀</div>
+            <div class="card-name">CRASH</div>
+            <div class="card-desc">Multiplique antes do crash!</div>
+            <div class="card-tag hot">🔥 HOT</div>
+          </div>
+          <div class="game-card" onclick="showSection('roleta')">
+            <div class="card-glow green"></div>
+            <div class="card-icon">🎡</div>
+            <div class="card-name">ROLETA</div>
+            <div class="card-desc">Vermelho, Preto ou Verde!</div>
+            <div class="card-tag">⭐ TOP</div>
+          </div>
+          <div class="game-card" onclick="showSection('mines')">
+            <div class="card-glow yellow"></div>
+            <div class="card-icon">💣</div>
+            <div class="card-name">MINES</div>
+            <div class="card-desc">Desvie das bombas!</div>
+            <div class="card-tag new">🆕 NOVO</div>
+          </div>
+          <div class="game-card" onclick="showSection('coinflip')">
+            <div class="card-glow blue"></div>
+            <div class="card-icon">🪙</div>
+            <div class="card-name">CARA OU COROA</div>
+            <div class="card-desc">50/50 de chance!</div>
+          </div>
+          <div class="game-card" onclick="showSection('dado')">
+            <div class="card-glow purple"></div>
+            <div class="card-icon">🎲</div>
+            <div class="card-name">DADO</div>
+            <div class="card-desc">Adivinhe o número!</div>
+          </div>
+          <div class="game-card" onclick="showSection('numero')">
+            <div class="card-glow orange"></div>
+            <div class="card-icon">🔢</div>
+            <div class="card-name">ACERTE O NÚMERO</div>
+            <div class="card-desc">1 a 100 - Quem ganha?</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CRASH -->
+      <section id="sec-crash" class="game-section">
+        <h2 class="section-title">🚀 CRASH</h2>
+        <div class="crash-layout">
+          <div class="crash-arena">
+            <canvas id="crash-canvas"></canvas>
+            <div class="crash-multiplier" id="crash-mult">1.00x</div>
+            <div class="crash-status" id="crash-status">Aguardando aposta...</div>
+          </div>
+          <div class="crash-panel">
+            <div class="crash-history">
+              <div class="panel-title">Histórico</div>
+              <div id="crash-hist-list" class="hist-chips"></div>
+            </div>
+            <div class="bet-panel">
+              <div class="panel-title">Sua Aposta</div>
+              <div class="input-group">
+                <label>Valor (R$)</label>
+                <input type="number" id="crash-bet" value="10" min="1" max="1000" />
+              </div>
+              <div class="input-group">
+                <label>Auto Cashout em</label>
+                <input type="number" id="crash-auto" value="2.00" min="1.01" step="0.01" />
+              </div>
+              <button class="btn-bet" id="crash-btn" onclick="crashBet()">APOSTAR</button>
+              <button class="btn-cashout hidden" id="crash-cashout-btn" onclick="crashCashout()">💰 SACAR</button>
+              <div class="potential-win" id="crash-potential">Ganho potencial: R$ 0,00</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ROLETA -->
+      <section id="sec-roleta" class="game-section">
+        <h2 class="section-title">🎡 ROLETA</h2>
+        <div class="roleta-layout">
+          <div class="roleta-arena">
+            <div class="roulette-container">
+              <div class="roulette-pointer">▼</div>
+              <canvas id="roleta-canvas" width="380" height="380"></canvas>
+            </div>
+            <div class="roleta-result" id="roleta-result">Faça sua aposta!</div>
+          </div>
+          <div class="roleta-panel">
+            <div class="bet-panel">
+              <div class="panel-title">Apostar em</div>
+              <div class="roleta-choices">
+                <button class="btn-color red active" id="roleta-red" onclick="selectColor('red')">🔴 Vermelho (2x)</button>
+                <button class="btn-color black" id="roleta-black" onclick="selectColor('black')">⚫ Preto (2x)</button>
+                <button class="btn-color green" id="roleta-green" onclick="selectColor('green')">🟢 Verde (14x)</button>
+              </div>
+              <div class="input-group">
+                <label>Valor (R$)</label>
+                <input type="number" id="roleta-bet" value="10" min="1" max="1000" />
+              </div>
+              <button class="btn-bet" id="roleta-btn" onclick="roletaSpin()">GIRAR</button>
+            </div>
+            <div class="roleta-history">
+              <div class="panel-title">Últimos resultados</div>
+              <div id="roleta-hist" class="hist-chips"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- MINES -->
+      <section id="sec-mines" class="game-section">
+        <h2 class="section-title">💣 MINES</h2>
+        <div class="mines-layout">
+          <div class="mines-arena">
+            <div class="mines-mult-display">
+              <span>Multiplicador: </span>
+              <span id="mines-mult-val">1.00x</span>
+            </div>
+            <div id="mines-grid" class="mines-grid"></div>
+          </div>
+          <div class="mines-panel">
+            <div class="bet-panel">
+              <div class="panel-title">Configuração</div>
+              <div class="input-group">
+                <label>Valor (R$)</label>
+                <input type="number" id="mines-bet" value="10" min="1" max="1000" />
+              </div>
+              <div class="input-group">
+                <label>Nº de Bombas</label>
+                <select id="mines-bombs">
+                  <option value="3">3 bombas</option>
+                  <option value="5" selected>5 bombas</option>
+                  <option value="8">8 bombas</option>
+                  <option value="12">12 bombas</option>
+                </select>
+              </div>
+              <button class="btn-bet" id="mines-start-btn" onclick="minesStart()">INICIAR JOGO</button>
+              <button class="btn-cashout hidden" id="mines-cashout-btn" onclick="minesCashout()">💰 SACAR</button>
+              <div class="potential-win" id="mines-potential">Ganho potencial: R$ 0,00</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- COIN FLIP -->
+      <section id="sec-coinflip" class="game-section">
+        <h2 class="section-title">🪙 CARA OU COROA</h2>
+        <div class="coinflip-layout">
+          <div class="coinflip-arena">
+            <div class="coin-wrapper">
+              <div class="coin" id="coin">
+                <div class="coin-face front">CARA</div>
+                <div class="coin-face back">COROA</div>
+              </div>
+            </div>
+            <div class="coinflip-result" id="coinflip-result">Escolha e aposte!</div>
+          </div>
+          <div class="coinflip-panel">
+            <div class="bet-panel">
+              <div class="panel-title">Sua Escolha</div>
+              <div class="coin-choices">
+                <button class="btn-choice active" id="choice-cara" onclick="selectSide('cara')">😊 CARA</button>
+                <button class="btn-choice" id="choice-coroa" onclick="selectSide('coroa')">👑 COROA</button>
+              </div>
+              <div class="input-group">
+                <label>Valor (R$)</label>
+                <input type="number" id="coinflip-bet" value="10" min="1" max="1000" />
+              </div>
+              <button class="btn-bet" id="coinflip-btn" onclick="coinFlip()">JOGAR (2x)</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- DADO -->
+      <section id="sec-dado" class="game-section">
+        <h2 class="section-title">🎲 DADO</h2>
+        <div class="dado-layout">
+          <div class="dado-arena">
+            <div class="dice-wrapper">
+              <div class="dice" id="dice">
+                <div class="dice-face front" data-num="1"><span class="dot"></span></div>
+                <div class="dice-face back" data-num="6"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
+                <div class="dice-face right" data-num="2"><span class="dot"></span><span class="dot"></span></div>
+                <div class="dice-face left" data-num="5"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
+                <div class="dice-face top" data-num="3"><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
+                <div class="dice-face bottom" data-num="4"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
+              </div>
+            </div>
+            <div class="dado-result" id="dado-result">Role o dado!</div>
+          </div>
+          <div class="dado-panel">
+            <div class="bet-panel">
+              <div class="panel-title">Adivinhe o Resultado</div>
+              <div class="dado-choices">
+                <button class="btn-dado active" id="dado-b1" onclick="selectDadoNum(1)">1</button>
+                <button class="btn-dado" id="dado-b2" onclick="selectDadoNum(2)">2</button>
+                <button class="btn-dado" id="dado-b3" onclick="selectDadoNum(3)">3</button>
+                <button class="btn-dado" id="dado-b4" onclick="selectDadoNum(4)">4</button>
+                <button class="btn-dado" id="dado-b5" onclick="selectDadoNum(5)">5</button>
+                <button class="btn-dado" id="dado-b6" onclick="selectDadoNum(6)">6</button>
+              </div>
+              <div class="input-group">
+                <label>Valor (R$)</label>
+                <input type="number" id="dado-bet" value="10" min="1" max="1000" />
+              </div>
+              <button class="btn-bet" id="dado-btn" onclick="rollDice()">ROLAR (5x)</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- NÚMERO SECRETO -->
+      <section id="sec-numero" class="game-section">
+        <h2 class="section-title">🔢 ACERTE O NÚMERO</h2>
+        <div class="numero-layout">
+          <div class="numero-arena">
+            <div class="numero-display">
+              <div class="numero-secret" id="numero-secret">?</div>
+              <div class="numero-range">1 a 100</div>
+            </div>
+            <div class="numero-hint" id="numero-hint">Faça sua aposta e tente adivinhar!</div>
+            <div class="numero-attempts" id="numero-attempts"></div>
+            <div class="numero-progress">
+              <div id="numero-bar" style="width:0%"></div>
+            </div>
+          </div>
+          <div class="numero-panel">
+            <div class="bet-panel">
+              <div class="panel-title">Chute um Número</div>
+              <div class="input-group">
+                <label>Valor (R$)</label>
+                <input type="number" id="numero-bet" value="10" min="1" max="1000" />
+              </div>
+              <button class="btn-bet" id="numero-start-btn" onclick="numeroStart()">INICIAR JOGO</button>
+              <div id="numero-guess-panel" class="hidden">
+                <div class="input-group">
+                  <label>Seu Chute (1-100)</label>
+                  <input type="number" id="numero-guess" min="1" max="100" placeholder="Ex: 42" />
+                </div>
+                <button class="btn-bet" onclick="numeroGuess()">CHUTAR</button>
+                <div class="tentativas-left">Tentativas: <span id="tent-left">7</span>/7</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- HISTÓRICO -->
+      <section id="sec-historico" class="game-section">
+        <h2 class="section-title">📋 Histórico de Apostas</h2>
+        <div class="historico-table-wrap">
+          <table class="historico-table">
+            <thead>
+              <tr><th>Jogo</th><th>Aposta</th><th>Resultado</th><th>Ganho/Perda</th><th>Saldo</th></tr>
+            </thead>
+            <tbody id="historico-tbody"></tbody>
+          </table>
+          <div id="historico-empty" class="historico-empty">Nenhuma aposta ainda. Jogue!</div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- WIN/LOSE OVERLAY -->
+  <div id="result-overlay" class="result-overlay hidden">
+    <div class="result-box" id="result-box">
+      <div class="result-icon" id="result-icon">🏆</div>
+      <div class="result-title" id="result-title">VITÓRIA!</div>
+      <div class="result-amount" id="result-amount">+R$ 0,00</div>
+      <button onclick="closeResult()">CONTINUAR</button>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
